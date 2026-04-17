@@ -118,6 +118,38 @@ import csv
 
 Scan the rest of the import block. Is every imported module actually used somewhere in the script? A quick way to check: search the file for the module name (e.g. `numpy` → search for `np.`). Remove any that have no usage.
 
+### P6 — Missing docstrings and comments
+
+**Hint 1 — where to start**
+
+Find the `parse_duration` function definition. It currently has one inline comment but no docstring. A docstring is the first thing inside the function body, wrapped in triple quotes.
+
+**Hint 2 — what a good docstring looks like**
+
+A minimal but useful docstring for `parse_duration` might look like:
+
+```python
+def parse_duration(d):
+    """
+    Convert a duration string in H:MM format to decimal hours.
+
+    Parameters
+    ----------
+    d : str
+        Duration string, e.g. '6:30'
+
+    Returns
+    -------
+    float or None
+        Duration in decimal hours, or None if the string cannot be parsed.
+    """
+```
+
+**Hint 3 — meaningful comments elsewhere**
+
+Once the docstring is in place, scan the rest of the script for places where a reader might ask "why is this done?". The crew-splitting loop is a good candidate — a one-line comment explaining that crew names are semicolon-delimited and need expanding to one row per astronaut adds real value. Contrast this with a comment like `# Load data` above an `open()` call — that adds nothing and should be removed.
+
+
 ## R issues
 
 ### R1 — Hardcoded output path defined but never used
@@ -233,6 +265,34 @@ library(knitr)   # delete this line
 **Hint 3 — check for others**
 
 Go through the remaining `library()` calls. Search the script for functions from each package to confirm they are actually used. For example, `tidyr` is loaded — is any `tidyr` function called?
+
+### R6 — Missing function documentation and comments
+
+**Hint 1 — where to start**
+
+Find the `parse_duration` function definition. In R scripts (as opposed to packages), the convention is a structured comment block directly above the function rather than inside it.
+
+**Hint 2 — what a good comment header looks like**
+
+A minimal but useful header for `parse_duration` might look like:
+
+```r
+# parse_duration
+# Converts a duration string in H:MM format to total minutes.
+#
+# Args:
+#   d (character): Duration string, e.g. "6:30"
+#
+# Returns:
+#   integer: Total duration in minutes, or NA if the string cannot be parsed.
+parse_duration <- function(d) {
+  ...
+}
+```
+
+**Hint 3 — meaningful comments elsewhere**
+
+Once the function header is in place, scan the rest of the script for places where a reader might ask "why is this done?". The Figure 3 block is a good candidate — it uses `rowwise()` with an inline duration calculation that duplicates logic defined elsewhere. A comment explaining why this approach was taken (or a note that it should be refactored once Issue R2 is resolved) adds real value. Contrast this with a comment like `# Load data` above an obvious `fromJSON()` call — that adds nothing and should be removed.
 
 ## Manuscript issues
 
