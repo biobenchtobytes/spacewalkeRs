@@ -44,8 +44,8 @@ jobs:
       - name: Install Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
-      - name: Create figures directory
-        run: mkdir -p results/figures
+      - name: Create directories
+        run: mkdir -p results/figures _site
 
       - name: Run Python analysis
         run: python src/analyse_spacewalks.py
@@ -56,10 +56,16 @@ jobs:
       - name: Render manuscript
         run: quarto render manuscript.qmd --to html
 
+      - name: Collect output
+        run: |
+          cp manuscript.html _site/
+          cp -r manuscript_files _site/ 2>/dev/null || true
+          echo '<meta http-equiv="refresh" content="0; url=manuscript.html">' > _site/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: manuscript/
+          path: _site/
 
   deploy:
     needs: render
