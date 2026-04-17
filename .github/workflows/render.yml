@@ -50,7 +50,7 @@ jobs:
         run: Rscript src/analyse_spacewalks.R
 
       - name: Render manuscript
-        run: quarto render manuscript/manuscript.qmd --to html
+        run: quarto render manuscript.qmd --to html
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
