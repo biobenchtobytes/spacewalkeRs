@@ -45,7 +45,7 @@ jobs:
         uses: quarto-dev/quarto-actions/setup@v2
 
       - name: Create figures directory
-        run: mkdir -p results/figures manuscript
+        run: mkdir -p results/figures
 
       - name: Run Python analysis
         run: python src/analyse_spacewalks.py
@@ -53,11 +53,8 @@ jobs:
       - name: Run R analysis
         run: Rscript src/analyse_spacewalks.R
 
-      - name: Create index redirect
-        run: echo '<meta http-equiv="refresh" content="0; url=manuscript.html">' > manuscript/index.html
-
       - name: Render manuscript
-        run: quarto render manuscript/manuscript.qmd --to html
+        run: quarto render manuscript.qmd --to html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
