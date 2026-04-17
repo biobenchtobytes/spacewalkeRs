@@ -64,7 +64,7 @@ Figures are saved to `results/figures/`.
 Once figures have been generated:
 
 ```bash
-quarto render manuscript/manuscript.qmd
+quarto render manuscript.qmd
 ```
 
 ---
@@ -83,4 +83,4 @@ The dataset (`data/data.json`) contains one record per EVA with the following fi
 | `duration` | Duration in `H:MM` format |
 | `purpose` | Brief description of the EVA objective |
 
-Source: [NASA spacewalk database](https://www.nasa.gov/international-space-station/spacewalks/)
+Source: [NASA spacewalk database](https://data.nasa.gov/dataset/extra-vehicular-activity-eva-us-and-russia/resource/1536313f-15d8-454f-9657-a4f66407886d)
